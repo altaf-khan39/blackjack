@@ -1,0 +1,63 @@
+import random
+cards = [11,2,3,4,5,6,7,8,9,10,10,10,10]
+dealer = []
+user = []
+def shuffle(hands):
+    hands.append(random.choice(cards))
+
+def calc(hands):
+    total = sum(hands)
+    if total > 21 and 11 in hands:
+        hands.remove(11)
+        hands.append(1)
+        total = sum(hands)
+    return total
+
+choice = input("DO YOU WANT TO PLAY BLACKJACK?\nIF INTERESTED TYPE 'YES'?\n").lower().strip()
+if choice != "yes":
+    print("thankyou, goodbye")
+    exit()
+else:
+    shuffle(dealer)
+    shuffle(dealer)
+    shuffle(user)
+    shuffle(user)
+    calc_user = calc(user)
+    calc_dealer = calc(dealer)
+    print(f"DEALER CARDS: [{dealer[0]},X]")
+    print(f"USER CARDS: [{user}]|total:{calc_user}")
+    if calc_user == 21 and calc_dealer == 21:
+        print("it's a draw")
+    elif calc_user == 21:
+        print("user won, blackjack")
+    elif calc_dealer == 21:
+        print("dealer won, blackjack")
+    else:
+        while True:
+            if calc_user < 21:
+                action = input("do you want to 'hit' or stand?\n").lower().strip()
+                if action != "hit":
+                    while calc_dealer < 17:
+                        shuffle(dealer)  # draw ONE card
+                        calc_dealer = calc(dealer)  # recompute total
+                    print(f"DEALER CARDS: {dealer}|total:{calc_dealer} \nand USER CARDS: [{user}]|total:{calc_user}")
+                    if calc_dealer > 21:
+                        print("user won, dealer went over 21")
+                        exit()
+                    elif calc_dealer > calc_user:
+                        print("dealer won")
+                        exit()
+                    elif calc_dealer < calc_user:
+                        print("user won")
+                        exit()
+                    elif calc_dealer == calc_user:
+                        print("draw")
+                        exit()
+                else:
+                    while calc_user < 21:
+                        shuffle(user)
+                        calc_user = calc(user)
+                        print(f"USER CARDS: [{user}]|total:{calc_user}")
+                        if calc_user > 21:
+                            print("dealer won, you went over 21")
+                        break
